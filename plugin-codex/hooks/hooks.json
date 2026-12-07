@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/scripts/run.sh\" sync --hook",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,9 +1,9 @@
 {
   "name": "lidless",
-  "version": "1.0.0",
+  "version": "1.2.2",
   "description": "Move this Codex session to your own cloud sandbox, close the laptop, and bring it back later.",
   "author": { "name": "Lidless" },
-  "homepage": "https://github.com/Matiyas-H/lidless-installer",
+  "homepage": "https://github.com/omnia-v/lidless-installer",
   "keywords": ["cloud", "sandbox", "session", "laptop"],
   "skills": "./skills/",
   "interface": {
@@ -13,7 +13,7 @@
     "developerName": "Lidless",
     "category": "Productivity",
     "capabilities": ["Interactive"],
-    "websiteURL": "https://github.com/Matiyas-H/lidless-installer",
+    "websiteURL": "https://github.com/omnia-v/lidless-installer",
     "defaultPrompt": ["$lidless-away", "$lidless-status"]
   }
 }

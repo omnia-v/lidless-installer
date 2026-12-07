@@ -31,7 +31,10 @@ tar -xzf "$tmp/$file" -C "$tmp"
 # On a Mac: the program must carry Lidless's Developer ID signature, whole
 # and untouched. The checksum above comes from the same place as the file;
 # this check ends at Apple's certificate, which that place cannot forge.
-if [ "$os" = darwin ] && [ -n "$TEAM" ] && command -v codesign >/dev/null 2>&1; then
+# (codesign is part of macOS itself: a Mac without it is refused, not
+# let through unchecked; release item 12.)
+if [ "$os" = darwin ] && [ -n "$TEAM" ]; then
+  command -v codesign >/dev/null 2>&1 || { echo "lidless: this Mac has no codesign, so the download's signature cannot be checked; not installing" >&2; exit 1; }
   codesign --verify --strict -R="anchor apple generic and certificate leaf[subject.OU] = \"$TEAM\"" "$tmp/lidless" 2>/dev/null ||
     { echo "lidless: the download is not signed by Lidless's Developer ID, not installing" >&2; exit 1; }
   echo "Signature checked (Developer ID, team $TEAM)"
@@ -51,7 +54,7 @@ if [ -f "$HOME/.lidless/config.json" ]; then
   if command -v claude >/dev/null 2>&1 && "$dest/lidless" plugin >/dev/null 2>&1; then
     echo "Updated, and the Claude Code plugin with it. Claude windows opened from now on use it; in a terminal tab opened before Lidless was set up, run: exec \$SHELL"
   else
-    echo "Updated. Now update the Claude Code plugin too:  lidless plugin"
+    echo "Updated. Now update the plugins too (Claude Code and Codex):  lidless plugin"
   fi
 else
   echo "Next: lidless join LJ1...   (with the invitation you were given; lidless setup if you run the installation yourself)"

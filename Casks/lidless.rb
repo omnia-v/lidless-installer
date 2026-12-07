@@ -7,9 +7,9 @@
 cask "lidless" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.30.2"
-  sha256 arm:   "a3d5644dda8240f53fd9dc1006d852c24cc2717feacd4b8165c23523cb3f0d6f",
-         intel: "3c2ba6593ac688d55962c70bf2fe85c7e78023b5694ecbb38a0eb1bae02161b6"
+  version "0.31.0"
+  sha256 arm:   "9174cd1969e51e0a5c1c8d64936bb6ca3b28bbb1f6950f6376eed90d4a4b4751",
+         intel: "47dd492c7cf2d4c4292a1535fba2e75c9476d24e5fd9adc910efdd5b9009ccf6"
 
   url "https://github.com/omnia-v/lidless-installer/releases/download/v#{version}/lidless_darwin_#{arch}.tar.gz"
   name "Lidless"
@@ -27,6 +27,6 @@ cask "lidless" do
 
   caveats <<~EOS
     Next: lidless join LJ1...   (with the invitation you were given)
-    or:   lidless login         (if you signed up on the site)
+    then: lidless checklist     (what is left to set up, and the next step)
   EOS
 end

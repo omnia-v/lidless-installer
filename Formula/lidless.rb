@@ -8,18 +8,18 @@
 class Lidless < Formula
   desc "Move a running Claude Code session to your cloud sandbox and back"
   homepage "https://github.com/omnia-v/lidless-installer"
-  version "0.30.2"
+  version "0.31.0"
 
   # The addresses are given outside any platform block: Homebrew checks
   # every file of a tap when it is added, on a Mac too, and a formula
   # with no address there made the whole tap invalid, the cask with it
   # (2026-12-01). depends_on :linux keeps it from installing on a Mac.
-  url "https://github.com/omnia-v/lidless-installer/releases/download/v0.30.2/lidless_linux_amd64.tar.gz"
-  sha256 "6cf0809f8b3a783d9424da697018d9112c10eb6fca3acc63f3c50bdb40fd76be"
+  url "https://github.com/omnia-v/lidless-installer/releases/download/v0.31.0/lidless_linux_amd64.tar.gz"
+  sha256 "ef03ebff67176c5d135a822e07d16bb0360330cbb2eff2f1985fefbfa1df3831"
 
   on_arm do
-    url "https://github.com/omnia-v/lidless-installer/releases/download/v0.30.2/lidless_linux_arm64.tar.gz"
-    sha256 "4642b34a90cf40e3fb1f9fd056721887298af387de67e69751392cf6eac0521a"
+    url "https://github.com/omnia-v/lidless-installer/releases/download/v0.31.0/lidless_linux_arm64.tar.gz"
+    sha256 "9215150c24b3d988cd9208b87df052909b349d9c67cb6c96106fb41e4e35332f"
   end
 
   depends_on :linux
@@ -29,7 +29,7 @@ class Lidless < Formula
   end
 
   def caveats
-    "Next: lidless join LJ1...   (with the invitation you were given), or lidless login if you signed up on the site"
+    "Next: lidless join LJ1...   (with the invitation you were given), then lidless checklist"
   end
 
   test do

@@ -41,8 +41,13 @@ With an invitation from whoever runs your installation:
 
 ```sh
 lidless join LJ1...   # once: makes your key, waits while your sandbox is made
-lidless signin        # once: sign in to Claude inside your sandbox
+lidless signin        # once per agent: asks Claude Code or Codex, and signs it in inside your sandbox
 ```
+
+If an agent later says its sign-in in your sandbox has expired (or was
+signed out), `lidless signin claude` or `lidless signin codex` signs that
+one in again. Lidless does not check sign-ins itself: the agent tells you,
+as it would on your laptop.
 
 `join` also adds Lidless's plugin to Claude Code and Codex, and a few
 lines to your shell profile (between `# >>> lidless` markers) that let a
@@ -82,21 +87,35 @@ the question shows whichever form that window can run.
 A Codex CLI session moves too. Once:
 
 ```sh
-lidless allow chatgpt.com auth.openai.com api.openai.com
 lidless signin codex    # Codex's own sign-in in your sandbox (a one-time code)
 lidless phone           # pair your phone's browser: a page with your sessions that are in the cloud, as conversations you can scroll and answer, with notifications when one asks you something or finishes
 lidless plugin          # installs the Lidless plugin into Codex as well
 ```
 
-Then open a new terminal tab, start `codex` there, and when Codex asks
-about a new hook, trust it (or type `/hooks`).
+`lidless signin codex` first lets your sandbox download (Codex is installed
+there at your laptop's version) and reach OpenAI, and says so with how to
+turn each off again (`lidless allow --remove packages`, `lidless allow
+--remove codex`). If you turned OpenAI off, it stops and says `lidless allow
+codex`. `lidless pair codex` and a Codex move do the same.
+
+Then open a new terminal tab and start `codex` there. When Codex opens
+with "Hooks need review", choose "Trust all and continue" (Codex asks
+that once for every plugin, and again after a plugin update). If you
+missed that, or the hook was switched off: in Codex type `/hooks`, open
+UserPromptSubmit and tick "Lidless: checking this session". Until then
+`$lidless-away` does nothing; `lidless plugin` and `lidless checklist` say
+so.
 
 In the Codex window:
 
-- `$lidless-away`: move this session. Codex keeps hold of a session for
-  as long as its window runs, so Lidless asks you to quit Codex (Ctrl+C
-  twice). The move then starts in that terminal by itself and says when
-  the laptop can be closed.
+- `$lidless-away`: move this session. Lidless closes that Codex window
+  itself, and the move goes on in its terminal and says when the laptop
+  can be closed; Enter there brings the session back and opens Codex on
+  it again. Only where Lidless cannot tell which window is the session's
+  (two Codex windows on one folder, or a window opened before you updated
+  Lidless) does it ask you to quit Codex instead (Ctrl+C twice): in a tab
+  opened since Lidless was set up the move then starts by itself; in any
+  other tab, run `lidless away` there.
 - `$lidless-away run the tests and fix what fails`: the same, and the
   cloud copy starts on that instruction at once.
 - `$lidless-status`: what is in the cloud.
@@ -104,7 +123,9 @@ In the Codex window:
 In that terminal, Enter (or `lidless back` anywhere in the folder) brings
 the session home and opens Codex on it again, with what the cloud did.
 
-The folder must be one you have trusted in Codex on the laptop. From a
+Before anything is sent, a Codex move checks that Codex in your sandbox is at
+your laptop's version and signed in, and that you have trusted the folder
+in Codex on the laptop; if not, it says what to do and "Nothing was moved." From a
 terminal, without the plugin, the same is `lidless away [--then "..."]`
 after quitting Codex, and `lidless back`.
 
@@ -154,5 +175,10 @@ leaves the laptop. Back it up once: `lidless key backup`.
 - **Ctrl+C during a move** undoes it after the step under way, and the
   session stays on the laptop. Ctrl+C again stops at once; the next
   `lidless` command then finishes the move or undoes it.
+- **An agent in the cloud says it is not signed in, or its sign-in
+  expired:** `lidless signin claude` (or `codex`) signs it in again in
+  your sandbox.
+- **`$lidless-away` does nothing in Codex:** Lidless's hook is not
+  trusted or is switched off; `lidless checklist` says how to turn it on.
 - **Anything else:** `lidless doctor` checks your sandbox; `lidless help`
   lists every command.

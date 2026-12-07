@@ -5,7 +5,7 @@ hide-from-slash-command-tool: "true"
 ---
 
 ```!
-"${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" signin
+"${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" signin claude
 ```
 
 The text above is Lidless's own output. Tell the user in one short line what
