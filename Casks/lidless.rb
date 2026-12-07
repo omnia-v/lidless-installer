@@ -7,9 +7,9 @@
 cask "lidless" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.31.0"
-  sha256 arm:   "9174cd1969e51e0a5c1c8d64936bb6ca3b28bbb1f6950f6376eed90d4a4b4751",
-         intel: "47dd492c7cf2d4c4292a1535fba2e75c9476d24e5fd9adc910efdd5b9009ccf6"
+  version "0.31.1"
+  sha256 arm:   "ca99daa894c089577bcd7aebd0f3af1df625d266ea51833ea98cbb81cbbe2045",
+         intel: "0daa4c57d4284e6581598be1d3574bbe1dba96630375b2ef87204252aa675b66"
 
   url "https://github.com/omnia-v/lidless-installer/releases/download/v#{version}/lidless_darwin_#{arch}.tar.gz"
   name "Lidless"
@@ -25,8 +25,11 @@ cask "lidless" do
 
   zap trash: "~/.lidless"
 
+  # Shown at an install and at every upgrade: an upgrade does not update
+  # the agents' plugins by itself (the install script does).
   caveats <<~EOS
-    Next: lidless join LJ1...   (with the invitation you were given)
-    then: lidless checklist     (what is left to set up, and the next step)
+    New here:  lidless join LJ1...   (with the invitation you were given)
+               then lidless checklist (what is left to set up, and the next step)
+    Upgraded:  lidless plugin        (brings Claude's and Codex's plugins to this version)
   EOS
 end

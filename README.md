@@ -1,14 +1,62 @@
 # Lidless
 
-Move a running Claude Code session from your laptop to your own cloud
-sandbox, close the laptop, keep going from your phone, and bring it back.
-The Claude window stays open the whole time; nothing restarts.
+Move a running Claude Code or Codex session from your laptop to your own
+cloud sandbox, close the laptop, keep going from your phone, and bring it
+back with the cloud's work merged in. The Claude window stays open the
+whole time; nothing restarts.
 
 This repository holds the released `lidless` command-line tool only.
 
+## Quickstart
+
+You need a Mac with Claude Code or Codex on it, and an invitation
+(`LJ1...`) from whoever runs your installation.
+
+1. **Install and join** (one line; the first time, your sandbox takes a
+   few minutes to be made):
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh -s -- LJ1...
+   ```
+2. **Sign in.** Open a new terminal tab, start `claude` (or `codex`) in a
+   project, and type **`/lidless:setup`** (in Codex: **`$lidless-setup`**;
+   when Codex first asks "Hooks need review", choose "Trust all and
+   continue"). It signs the agent in inside your sandbox, in a terminal
+   window of its own: the agent never sees the link, code or token.
+3. **Move.** Type **`/lidless:away`** (Codex: **`$lidless-away`**). When
+   it says "Safe to close the laptop", close it. A first move may ask
+   something first (a large project, secret files, a folder without
+   git) and says how to answer (in Claude Code: `/lidless:yes` or
+   `/lidless:no`).
+4. **Come back.** Type **`back`** in the Claude window (for Codex, press
+   Enter in its terminal), or run `lidless back` in the project folder.
+   The cloud's work is merged in and the conversation goes on.
+
+Stuck? `lidless checklist` says what is left and the next step;
+`lidless doctor` checks your sandbox.
+
 ## Install
 
-On a Mac, with Homebrew:
+The install script checks the download's SHA-256 and, on a Mac, its
+Developer ID signature before installing `lidless` into `~/.local/bin`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh                  # install only
+curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh -s -- LJ1...     # install, then lidless join LJ1...
+```
+
+Options, after `sh -s --`: `--version 0.31.0` for a given release,
+`--no-modify-path` to leave your shell profile alone;
+`LIDLESS_INSTALL_DIR` puts it elsewhere. Otherwise the script adds one
+block to `~/.zshrc` (for bash: `~/.bash_profile` on a Mac, `~/.bashrc`
+on Linux), between `# >>> lidless >>>` and `# <<< lidless <<<`:
+Lidless's launcher, which lets a session reopen in its window when it
+comes back and puts `lidless` on your PATH. It is the same block `lidless
+join` and `lidless plugin` keep; there is never a second one. Open a new
+terminal tab afterwards. Run the script again to update: it says when you
+are current, and updates the plugins in Claude Code and Codex with the
+program.
+
+With Homebrew instead, on a Mac:
 
 ```sh
 brew tap omnia-v/lidless-installer https://github.com/omnia-v/lidless-installer
@@ -28,31 +76,26 @@ brew tap omnia-v/lidless-installer https://github.com/omnia-v/lidless-installer
 brew install omnia-v/lidless-installer/lidless
 ```
 
-Or, on either, the install script (it checks the download's SHA-256 and,
-on a Mac, its signature, before installing):
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh
-```
+Then `lidless join LJ1...` (below). After a Homebrew update, run `lidless plugin`.
 
 ## Get a sandbox
 
-With an invitation from whoever runs your installation:
+Without the invitation in the install line:
 
 ```sh
 lidless join LJ1...   # once: makes your key, waits while your sandbox is made
-lidless signin        # once per agent: asks Claude Code or Codex, and signs it in inside your sandbox
 ```
+
+`join` also adds Lidless's plugin to Claude Code and Codex, and the
+launcher block above; open a new terminal tab afterwards. Then
+`/lidless:setup` (Codex: `$lidless-setup`) signs your agents in, or from
+a terminal: `lidless checklist` for the next step, `lidless signin` to
+sign one in (it asks which: Claude Code or Codex).
 
 If an agent later says its sign-in in your sandbox has expired (or was
 signed out), `lidless signin claude` or `lidless signin codex` signs that
 one in again. Lidless does not check sign-ins itself: the agent tells you,
 as it would on your laptop.
-
-`join` also adds Lidless's plugin to Claude Code and Codex, and a few
-lines to your shell profile (between `# >>> lidless` markers) that let a
-session reopen in its window when it comes back; open a new terminal
-tab afterwards. After updating Lidless, run `lidless plugin`.
 
 (If you run the installation yourself: `lidless setup`, then `lidless signin`.)
 
@@ -62,12 +105,15 @@ In a Claude Code window:
 
 | Type | What happens |
 |---|---|
-| `/lidless:away` | The session moves to your sandbox. The window says "In the cloud. Safe to close the laptop." and stays open. |
+| `/lidless:away` | The session moves to your sandbox. The window says it is in the cloud and safe to close the laptop, and stays open. |
 | `back` | The session comes home, in the same window, with an account of what was done in the cloud. |
 | `/lidless:status` | What is in the cloud, what stayed on the laptop, and any move under way. |
 
 While a session is away, what you type in its window is held, so the two
-copies cannot drift apart.
+copies cannot drift apart. `lidless phone` pairs your phone's browser
+with a page of your sessions in the cloud, as conversations you can
+scroll and answer, with a notification when one asks you something or
+finishes.
 
 Two sessions of the same folder can both be in the cloud: they share
 its copy there, as they share the folder on the laptop. The second
@@ -84,13 +130,11 @@ the question shows whichever form that window can run.
 
 ## Codex
 
-A Codex CLI session moves too. Once:
-
-```sh
-lidless signin codex    # Codex's own sign-in in your sandbox (a one-time code)
-lidless phone           # pair your phone's browser: a page with your sessions that are in the cloud, as conversations you can scroll and answer, with notifications when one asks you something or finishes
-lidless plugin          # installs the Lidless plugin into Codex as well
-```
+A Codex CLI session moves too. `$lidless-setup` (or `/lidless:setup`)
+signs Codex in with the rest; from a terminal it is `lidless signin
+codex`, Codex's own sign-in in your sandbox with a one-time code. If you
+installed Codex after joining, `lidless plugin` adds Lidless's plugin to
+it.
 
 `lidless signin codex` first lets your sandbox download (Codex is installed
 there at your laptop's version) and reach OpenAI, and says so with how to
