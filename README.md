@@ -175,7 +175,10 @@ after quitting Codex, and `lidless back`.
 
 ## What travels
 
-- A git project: what git lists, its history, and the conversation.
+- A git project: what git lists, its history, and the conversation. If
+  you also committed on the laptop while the session was away, your
+  branches stay as they are and the cloud's commits come back on
+  `lidless-cloud/<branch>` (`git log lidless-cloud/main`).
 - Secret files (`.env`, keys) only if you say yes; they are encrypted on
   the way and where they are kept, and the agent in the cloud can read them
   as it can on your laptop. `lidless secrets` lists them.
@@ -193,6 +196,29 @@ after quitting Codex, and `lidless back`.
 
 Everything is encrypted with a key that only your laptop holds before it
 leaves the laptop. Back it up once: `lidless key backup`.
+
+### Tokens the sandbox never holds
+
+For npm, GitHub (git and its API), GitLab and PyPI uploads, your Lidless
+installation can keep a token for you and put it on your sandbox's
+requests to that host:
+
+    lidless token add registry.npmjs.org     # asks for the token, hidden
+    lidless token                            # which hosts have one
+    lidless token remove registry.npmjs.org
+
+The token is kept by the installation, never in your sandbox, so nothing
+running there can read or copy it; npm and git there are given a
+placeholder. But anything running in your sandbox, an agent misled by
+what it reads included, can still use it with that host: a token that
+may publish packages or push to every repository can be used to do just
+that. Give it no more than the sandbox's work needs, read-only where you
+can (an npm read-only token; a fine-grained GitHub token for the
+repositories it works on). Also: requests to that host go through the
+installation's gateway, which reads them in clear text to add the token.
+A session already running in your sandbox when you add a token keeps
+failing with that host until it starts again (`lidless back`, then
+`lidless away`); the command reminds you.
 
 ## If something goes wrong
 

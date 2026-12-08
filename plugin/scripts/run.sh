@@ -8,7 +8,7 @@ LIDLESS_PLUGIN_ROOT="$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)"; export LIDL
 # before reads no variable and does as it did).
 if [ "${1:-}" = doctor-look ]; then shift; set -- doctor "$@"; LIDLESS_DOCTOR_LOOK=1; export LIDLESS_DOCTOR_LOOK; fi
 for c in "$(command -v lidless 2>/dev/null)" "$HOME/.local/bin/lidless" /opt/homebrew/bin/lidless /usr/local/bin/lidless; do
-  [ -n "$c" ] && [ -x "$c" ] && exec "$c" "$@"
+  [ -n "$c" ] && [ -f "$c" ] && [ -x "$c" ] && exec "$c" "$@"
 done
 # The guard must never block prompts just because the CLI is missing.
 case "${1:-}" in guard|session-start|sync) exit 0 ;; esac
