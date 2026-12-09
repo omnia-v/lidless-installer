@@ -133,6 +133,13 @@ if [ -f "$HOME/.lidless/config.json" ]; then
   # An update: the agents' plugins have to match the CLI (their hooks are
   # what keeps a session's window fenced while it is away).
   say ""
+  # Logging in or joining is for a laptop without a sandbox: on this one it
+  # would be refused. Said, not dropped without a word (2026-12-09: --login
+  # on the owner's Mac printed only the update).
+  if [ "$DO_LOGIN" = 1 ] || [ "$DO_JOIN_PROMPT" = 1 ] || [ -n "$INVITE" ]; then
+    say "This laptop is connected to a sandbox already, so it was updated, not logged in again (lidless status shows it)."
+    say ""
+  fi
   "$dest/lidless" plugin --no-shell || say "Then update the plugins: lidless plugin"
   say ""
   say "${B}Done.${R} Claude and Codex windows opened from now on use it."
@@ -160,10 +167,15 @@ elif [ -n "$INVITE" ]; then
   if (exec < /dev/tty) 2>/dev/null; then "$dest/lidless" join "$INVITE" < /dev/tty; else "$dest/lidless" join "$INVITE"; fi
 else
   say ""
+  # The first step comes from lidless itself (its checklist), so it is
+  # never a command this release cannot do: a release without a site
+  # built in offers lidless login only with the site's address (2026-12-09:
+  # "lidless login" alone answered "no server to sign in to").
+  next=$("$dest/lidless" checklist 2>/dev/null | sed -n 's/^Next: //p' | sed 's/ *(yours to do)$//' | head -n 1)
+  [ -n "$next" ] || next="lidless join LJ1... (the invitation code you were given)"
   say "${B}Next:${R} connect this laptop to your sandbox:"
   say ""
-  say "  $cmd login                  ${D}(sign in with your browser)${R}"
-  say "  $cmd join LJ1...            ${D}(or paste an invitation code)${R}"
+  say "  $next"
   say ""
   [ "$cmd" = lidless ] || [ "$MODIFY_PATH" = 0 ] || say "${D}(New terminal tabs know it as just: lidless — or run: exec \$SHELL -l)${R}"
   say "${D}(Running the installation yourself? $cmd setup)${R}"
