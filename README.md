@@ -9,19 +9,25 @@ This repository holds the released `lidless` command-line tool only.
 
 ## Quickstart
 
-You need a Mac with Claude Code or Codex on it, and an invitation
-(`LJ1...`) from whoever runs your installation.
+You need a Mac with Claude Code or Codex on it, and either an invitation
+(`LJ1...`) from whoever runs your installation or the address of its site.
 
 1. **Install and join** (one line; the first time, your sandbox takes a
    few minutes to be made):
    ```sh
    curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh -s -- LJ1...
    ```
-2. **Sign in.** Open a new terminal tab, start `claude` (or `codex`) in a
-   project, and type **`/lidless:setup`** (in Codex: **`$lidless-setup`**;
-   when Codex first asks "Hooks need review", choose "Trust all and
-   continue"). It signs the agent in inside your sandbox, in a terminal
-   window of its own: the agent never sees the link, code or token.
+   With a site instead of an invitation, `--login https://SITE` in place
+   of `LJ1...`: the browser opens the site, you approve the code shown in
+   the terminal, and your sandbox is made.
+2. **Sign in to Claude Code and Codex in your sandbox.** Right after
+   joining, Lidless asks whether to do it now (both, one after the other,
+   if both are on your Mac), then offers to pair your phone. Later:
+   `lidless signin claude` or `lidless signin codex`, or in an agent
+   **`/lidless:setup`** (in Codex: **`$lidless-setup`**; when Codex first
+   asks "Hooks need review", choose "Trust all and continue"). Each is
+   Anthropic's or OpenAI's own sign-in, inside your sandbox: the agent
+   never sees the link, code or token.
 3. **Move.** Type **`/lidless:away`** (Codex: **`$lidless-away`**). When
    it says "Safe to close the laptop", close it. A first move may ask
    something first (a large project, secret files, a folder without
@@ -44,8 +50,10 @@ curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/inst
 curl -fsSL https://raw.githubusercontent.com/omnia-v/lidless-installer/main/install.sh | sh -s -- LJ1...     # install, then lidless join LJ1...
 ```
 
-Options, after `sh -s --`: `--version 0.31.0` for a given release,
-`--no-modify-path` to leave your shell profile alone;
+Options, after `sh -s --`: `--login [SITE]` to sign in through your
+installation's site right after installing, `--join` to be asked for the
+invitation (so it stays out of your shell history), `--version 0.31.3` for
+a given release, `--no-modify-path` to leave your shell profile alone;
 `LIDLESS_INSTALL_DIR` puts it elsewhere. Otherwise the script adds one
 block to `~/.zshrc` (for bash: `~/.bash_profile` on a Mac, `~/.bashrc`
 on Linux), between `# >>> lidless >>>` and `# <<< lidless <<<`:
@@ -54,7 +62,8 @@ comes back and puts `lidless` on your PATH. It is the same block `lidless
 join` and `lidless plugin` keep; there is never a second one. Open a new
 terminal tab afterwards. Run the script again to update: it says when you
 are current, and updates the plugins in Claude Code and Codex with the
-program.
+program. On a laptop that is connected already it only updates, also with
+`--login` or an invitation, and says so.
 
 With Homebrew instead, on a Mac:
 
