@@ -6,7 +6,7 @@
           {
             "type": "command",
             "command": "\"${PLUGIN_ROOT}/scripts/run.sh\" guard --agent codex",
-            "timeout": 10,
+            "timeout": 120,
             "statusMessage": "Lidless: checking this session"
           }
         ]

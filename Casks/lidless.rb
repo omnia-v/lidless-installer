@@ -7,9 +7,9 @@
 cask "lidless" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.32.1"
-  sha256 arm:   "c21f56f9d2e622ca416701b217ceb55fd8a57ff9c8697b26980b6dabd3825d5a",
-         intel: "9d07765b2260259674fbce6c290b3fc833e3a7cdab04a54a09052b42ad986ffe"
+  version "0.32.2"
+  sha256 arm:   "ba7c4e4b77973638e9c3e8e028d2874f686e7b6c5b0d771b38f27cc7c42c7727",
+         intel: "05b71bb61aa27cda8f2dd637234348c1e093b9eb3208fc84852c0ce17660f360"
 
   url "https://github.com/omnia-v/lidless-installer/releases/download/v#{version}/lidless_darwin_#{arch}.tar.gz"
   name "Lidless"

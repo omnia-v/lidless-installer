@@ -1,6 +1,6 @@
 {
   "name": "lidless",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Move this Codex session to your own cloud sandbox, close the laptop, and bring it back later.",
   "author": { "name": "Lidless" },
   "homepage": "https://github.com/omnia-v/lidless-installer",
